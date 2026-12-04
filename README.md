@@ -44,3 +44,4 @@ Endpoint: `/.netlify/functions/send-valuation`.
 ## Limity
 
 Do 8 plików i około 6 MB łącznie. Netlify odcina większe żądanie, zanim funkcja je zobaczy. Zdjęcia są zmniejszane w przeglądarce do szerokości 1600 px, JPEG 0,8.
+

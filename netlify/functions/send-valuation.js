@@ -1,9 +1,9 @@
 const Busboy = require("busboy");
 const nodemailer = require("nodemailer");
 
-const MAX_FILES = 8;
-const MAX_TOTAL_BYTES = Math.floor(5.8 * 1024 * 1024);
-const MAX_FILE_BYTES = Math.floor(5.5 * 1024 * 1024);
+const MAX_FILES = 20;
+const MAX_TOTAL_BYTES = 4 * 1024 * 1024;
+const MAX_FILE_BYTES = 4 * 1024 * 1024;
 const MIN_FILL_MS = 800;
 const MAX_FILL_MS = 48 * 60 * 60 * 1000;
 const CLOCK_SKEW_MS = 2 * 60 * 1000;
@@ -73,7 +73,7 @@ exports.handler = async (event) => {
   if (parsed.tooBig || parsed.truncated) {
     return json(413, {
       ok: false,
-      error: "Załączniki są za duże. Usuń część plików (limit około 6 MB) i wyślij ponownie.",
+      error: "Załączniki są za duże. Zostaw do 20 zdjęć i łącznie najwyżej 4 MB.",
     });
   }
 
@@ -94,7 +94,7 @@ exports.handler = async (event) => {
   }
 
   if (parsed.files.length > MAX_FILES) {
-    return json(400, { ok: false, error: "Można dołączyć najwyżej 8 plików." });
+    return json(400, { ok: false, error: "Można dołączyć najwyżej 20 zdjęć." });
   }
 
   const rejected = parsed.files.find((file) => !isAllowedFile(file));
@@ -106,7 +106,7 @@ exports.handler = async (event) => {
   if (totalBytes > MAX_TOTAL_BYTES) {
     return json(413, {
       ok: false,
-      error: "Łączny rozmiar załączników przekracza limit serwera (około 6 MB).",
+      error: "Łączny rozmiar załączników przekracza 4 MB. Usuń część zdjęć i wyślij ponownie.",
     });
   }
 
@@ -177,7 +177,7 @@ function parseMultipart(event, contentType) {
           fieldSize: 20 * 1024,
           files: MAX_FILES,
           fileSize: MAX_FILE_BYTES,
-          parts: 40,
+          parts: 48,
         },
       });
     } catch (error) {

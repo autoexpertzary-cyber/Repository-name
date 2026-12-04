@@ -473,7 +473,7 @@
               <span class="w-8 h-8 rounded-xl bg-[#0f172a] text-white font-bold text-sm flex items-center justify-center shrink-0">5</span>
               <div>
                 <h2 class="text-lg font-bold text-slate-900 leading-tight">Zdjęcia i dokumenty</h2>
-                <p class="text-xs text-slate-500">Maksymalnie 8 plików (JPG, PNG, PDF). Zdjęcia z telefonu są zmniejszane przed wysyłką. Łącznie do 6 MB — tyle przyjmuje serwer.</p>
+                <p class="text-xs text-slate-500">Do 20 zdjęć (JPG, PNG) i dokumentów PDF. Przed wysyłką zdjęcia są zmniejszane w przeglądarce. Łącznie do 4 MB.</p>
               </div>
             </div>
 
@@ -508,7 +508,7 @@
               </button>
 
               <p class="text-xs text-slate-400 mt-2.5 hidden sm:block">
-                lub przeciągnij i upuść do 8 plików tutaj
+                lub przeciągnij i upuść do 20 zdjęć tutaj
               </p>
             </div>
 
@@ -524,15 +524,15 @@
               <svg class="w-4 h-4 text-[#d97706] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              <span>Dodano maksymalną liczbę <strong>8 załączników</strong> na jedno zgłoszenie. Pozostałe pliki pominięto.</span>
+              <span>Dodano maksymalną liczbę <strong>20 zdjęć</strong> na jedno zgłoszenie. Pozostałe pliki pominięto.</span>
             </div>
 
             <div id="fileStats" class="hidden mt-4 flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs">
               <div class="font-semibold text-slate-700">
-                Załączone pliki: <span id="fileCount" class="text-[#0284c7] font-bold">0 / 8</span>
+                Załączone pliki: <span id="fileCount" class="text-[#0284c7] font-bold">0 / 20</span>
               </div>
               <div class="font-medium text-slate-600">
-                Łączny rozmiar po kompresji: <span id="fileTotalSize" class="font-bold text-slate-800">0 MB</span> / 6 MB
+                Łączny rozmiar po kompresji: <span id="fileTotalSize" class="font-bold text-slate-800">0 MB</span> / 4 MB
               </div>
             </div>
 
@@ -541,7 +541,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
               </svg>
               <span>
-                <strong>Łączny rozmiar plików przekracza 6 MB.</strong> Usuń część załączników lub mniejszy plik PDF, aby formularz mógł zostać wysłany.
+                <strong>Łączny rozmiar plików przekracza 4 MB.</strong> Usuń część zdjęć, aby formularz mógł zostać wysłany.
               </span>
             </div>
 
@@ -748,10 +748,10 @@
       const resetFormBtn = document.getElementById('resetFormBtn');
 
       let storedFiles = [];
-      const MAX_FILES = 8;
-      const MAX_TOTAL_BYTES = 5.5 * 1024 * 1024;
-      const MAX_IMAGE_WIDTH = 1600;
-      const JPEG_QUALITY = 0.8;
+      const MAX_FILES = 20;
+      const MAX_TOTAL_BYTES = 4 * 1024 * 1024;
+      const MAX_IMAGE_EDGE = 1600;
+      const JPEG_QUALITY = 0.72;
       const MIN_FILL_MS = 2500;
 
       formStartedAt.value = String(Date.now());
@@ -849,9 +849,12 @@
         if (files.length > 0) processIncomingFiles(files);
       });
 
-      function compressImageFile(file) {
+      function compressImageFile(file, maxEdge, quality) {
+        const edgeLimit = maxEdge || MAX_IMAGE_EDGE;
+        const jpegQuality = quality || JPEG_QUALITY;
+
         return new Promise((resolve) => {
-          if (!file.type.startsWith('image/') || file.size < 350 * 1024) {
+          if (!file.type || !file.type.startsWith('image/')) {
             resolve(file);
             return;
           }
@@ -862,13 +865,14 @@
           img.onload = () => {
             URL.revokeObjectURL(objectUrl);
 
+            const longerSide = Math.max(img.width, img.height);
             let targetWidth = img.width;
             let targetHeight = img.height;
 
-            if (targetWidth > MAX_IMAGE_WIDTH) {
-              const ratio = MAX_IMAGE_WIDTH / targetWidth;
-              targetWidth = MAX_IMAGE_WIDTH;
-              targetHeight = Math.round(img.height * ratio);
+            if (longerSide > edgeLimit) {
+              const ratio = edgeLimit / longerSide;
+              targetWidth = Math.max(1, Math.round(img.width * ratio));
+              targetHeight = Math.max(1, Math.round(img.height * ratio));
             }
 
             const canvas = document.createElement('canvas');
@@ -887,19 +891,19 @@
 
             canvas.toBlob(
               (blob) => {
-                if (!blob || blob.size >= file.size) {
+                if (!blob) {
                   resolve(file);
                   return;
                 }
-                const cleanBaseName = file.name.replace(/\.[^/.]+$/, '') || 'zdjecie';
+                const cleanBaseName = (file.name || 'zdjecie').replace(/\.[^/.]+$/, '') || 'zdjecie';
                 const compressedFile = new File([blob], cleanBaseName + '.jpg', {
                   type: 'image/jpeg',
                   lastModified: Date.now()
                 });
-                resolve(compressedFile);
+                resolve(compressedFile.size < file.size ? compressedFile : file);
               },
               'image/jpeg',
-              JPEG_QUALITY
+              jpegQuality
             );
           };
 
@@ -910,6 +914,27 @@
 
           img.src = objectUrl;
         });
+      }
+
+      function totalStoredBytes() {
+        return storedFiles.reduce((sum, item) => sum + item.file.size, 0);
+      }
+
+      async function tightenUntilUnderBudget() {
+        let edge = 1400;
+        let quality = 0.62;
+
+        for (let pass = 0; pass < 7 && totalStoredBytes() > MAX_TOTAL_BYTES; pass++) {
+          const images = storedFiles.filter((item) => item.source && item.source.type && item.source.type.startsWith('image/'));
+          if (images.length === 0) break;
+
+          for (const item of images) {
+            item.file = await compressImageFile(item.source, edge, quality);
+          }
+
+          edge = Math.max(960, Math.round(edge * 0.88));
+          quality = Math.max(0.4, Math.round((quality - 0.06) * 100) / 100);
+        }
       }
 
       async function processIncomingFiles(rawFiles) {
@@ -933,14 +958,16 @@
           );
           if (isDuplicate) continue;
 
-          const optimizedFile = await compressImageFile(rawFile);
+          const optimizedFile = await compressImageFile(rawFile, MAX_IMAGE_EDGE, JPEG_QUALITY);
           storedFiles.push({
             file: optimizedFile,
+            source: rawFile,
             origName: rawFile.name,
             origSize: rawFile.size
           });
         }
 
+        await tightenUntilUnderBudget();
         compressingNotice.classList.add('hidden');
         countWarning.classList.toggle('hidden', !hitLimit);
         renderFilePreviews();
@@ -1149,7 +1176,7 @@
 
         const totalBytes = storedFiles.reduce((sum, item) => sum + item.file.size, 0);
         if (totalBytes > MAX_TOTAL_BYTES) {
-          validationMessage.textContent = 'Łączny rozmiar załączników przekracza 6 MB. Usuń jeden lub dwa pliki przed wysłaniem.';
+          validationMessage.textContent = 'Łączny rozmiar załączników przekracza 4 MB. Usuń część zdjęć przed wysłaniem.';
           validationBanner.classList.remove('hidden');
           dropZone.scrollIntoView({ behavior: 'smooth', block: 'center' });
           return false;
@@ -1235,7 +1262,7 @@
           if (response.ok && payload.ok !== false) {
             showConfirmation();
           } else if (response.status === 413) {
-            throw new Error('Załączniki są za duże. Usuń jeden plik i spróbuj ponownie.');
+            throw new Error('Załączniki są za duże. Zostaw do 20 zdjęć i łącznie najwyżej 4 MB.');
           } else {
             throw new Error(payload.error || 'Błąd serwera');
           }

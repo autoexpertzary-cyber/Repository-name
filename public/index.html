@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Wycena pojazdu — Auto Expert Żary</title>
+  <meta name="description" content="Zgłoś pojazd do wyceny lub opinii technicznej. Rzeczoznawca samochodowy Michał Krupka, Auto Expert Żary — Żary i województwo lubuskie." />
+  <link rel="canonical" href="https://wycena.rzeczoznawcakrupka.pl/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pl_PL" />
+  <meta property="og:site_name" content="Auto Expert Żary" />
+  <meta property="og:url" content="https://wycena.rzeczoznawcakrupka.pl/" />
+  <meta property="og:title" content="Wycena pojazdu — Auto Expert Żary" />
+  <meta property="og:description" content="Formularz zgłoszeniowy wyceny i opinii technicznej. Michał Krupka, rzeczoznawca samochodowy — Żary i okolice." />
+  <meta property="og:image" content="https://wycena.rzeczoznawcakrupka.pl/og.jpg" />
+  <meta property="og:image:secure_url" content="https://wycena.rzeczoznawcakrupka.pl/og.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Auto Expert Żary — wycena pojazdu, Michał Krupka" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Wycena pojazdu — Auto Expert Żary" />
+  <meta name="twitter:description" content="Zgłoś pojazd do wyceny. Rzeczoznawca samochodowy Michał Krupka, Żary i okolice." />
+  <meta name="twitter:image" content="https://wycena.rzeczoznawcakrupka.pl/og.jpg" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%230284c7'/%3E%3C/svg%3E" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+
+    .tile-radio:checked + .tile-label {
+      border-color: #0284c7;
+      background-color: #f0f9ff;
+      color: #0f172a;
+      box-shadow: 0 0 0 1px #0284c7;
+    }
+
+    .tile-radio:checked + .tile-label .tile-indicator {
+      border-color: #0284c7;
+      background-color: #0284c7;
+    }
+
+    .tile-radio:checked + .tile-label .tile-indicator::after {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #ffffff;
+    }
+
+    .hp-field {
+      position: absolute;
+      left: -10000px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 font-sans antialiased selection:bg-[#0284c7] selection:text-white">
+
+  <div class="min-h-screen flex flex-col">
+
+    <header class="bg-[#0f172a] text-white pt-8 pb-16 px-4 sm:px-6 relative overflow-hidden border-b border-slate-800">
+      <div class="absolute -top-24 -right-24 w-72 h-72 bg-[#0284c7]/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-[#d97706]/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-2xl mx-auto relative z-10">
+        <div class="inline-flex items-center gap-2 bg-slate-800/90 border border-slate-700 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-wider uppercase text-sky-300 mb-4">
+          <span class="w-2 h-2 rounded-full bg-[#d97706]"></span>
+          <span>Auto Expert Żary · Michał Krupka</span>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-3">
+          Wycena pojazdu / Opinia techniczna
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
+          Prześlij podstawowe dane i zdjęcia pojazdu. Oddzwonimy z informacją o terminie realizacji oraz koszcie sporządzenia wyceny. Żary i województwo lubuskie.
+        </p>
+
+        <a
+          href="tel:+48603109657"
+          class="inline-flex items-center justify-center gap-2 mt-5 min-h-12 bg-[#d97706] hover:bg-[#b45309] active:scale-[0.99] text-white font-bold text-sm sm:text-base px-5 py-3 rounded-xl shadow-lg shadow-amber-900/20"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+          <span>Zadzwoń teraz · 603 109 657</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 px-3 sm:px-6 -mt-9 pb-14 relative z-20">
+      <div class="max-w-2xl mx-auto">
+
+        <noscript>
+          <div class="bg-amber-50 border border-amber-300 text-amber-950 rounded-2xl p-4 mb-5 text-sm">
+            Włącz obsługę JavaScript, aby wysłać zgłoszenie. Możesz też zadzwonić: 603 109 657.
+          </div>
+        </noscript>
+
+        <div id="progressBarWrapper" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-3.5 mb-5 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#f0f9ff] text-[#0284c7] text-xs font-bold" id="progressPercentText">0%</span>
+            <span class="text-xs sm:text-sm font-medium text-slate-600" id="progressLabel">Wybierz cel wyceny i uzupełnij dane</span>
+          </div>
+          <div class="w-28 sm:w-40 h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div id="progressBarFill" class="h-full bg-[#0284c7] rounded-full transition-all duration-300" style="width: 5%;"></div>
+          </div>
+        </div>
+
+        <div id="validationBanner" class="hidden bg-red-50 border border-red-200 text-red-900 rounded-2xl p-4 mb-5 shadow-sm animate-fade-in" role="alert">
+          <div class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-red-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            <div>
+              <h3 class="text-sm font-bold text-red-900">Uzupełnij brakujące pola</h3>
+              <p id="validationMessage" class="text-xs sm:text-sm text-red-700 mt-0.5">Sprawdź pozycje zaznaczone na czerwono przed wysłaniem zgłoszenia.</p>
+            </div>
+          </div>
+        </div>
+
+        <form
+          id="valuationForm"
+          method="POST"
+          action="/.netlify/functions/send-valuation"
+          enctype="multipart/form-data"
+          novalidate
+          class="space-y-5"
+        >
+          <div class="hp-field" aria-hidden="true">
+            <label>Strona firmowa <input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label>
+          </div>
+          <input type="hidden" name="form_started_at" id="formStartedAt" value="" />
+
+          <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6">
+            <div class="flex items-center gap-3 mb-5 pb-3.5 border-b border-slate-100">
+              <span class="w-8 h-8 rounded-xl bg-[#0f172a] text-white font-bold text-sm flex items-center justify-center shrink-0">1</span>
+              <div>
+                <label for="cel_akcyza" class="block text-lg font-bold text-slate-900 leading-tight">Cel wyceny <span class="text-red-500">*</span></label>
+                <p class="text-xs text-slate-500">Wybierz przeznaczenie opinii technicznej lub wyceny</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="purposeGroup" role="radiogroup" aria-label="Cel wyceny">
+              <div>
+                <input type="radio" name="cel_wyceny" id="cel_akcyza" value="Akcyza (import z zagranicy)" class="tile-radio sr-only" required />
+                <div data-radio-target="cel_akcyza" role="button" tabindex="0" class="tile-label flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3.5 text-sm font-semibold text-slate-700 cursor-pointer hover:border-slate-300 transition select-none min-h-12">
+                  <span class="tile-indicator w-4 h-4 rounded-full border border-slate-300 bg-white flex items-center justify-center shrink-0"></span>
+                  <span>Akcyza (import z zagranicy)</span>
+                </div>
+              </div>
+
+              <div>
+                <input type="radio" name="cel_wyceny" id="cel_szkoda" value="Szkoda komunikacyjna (OC / AC)" class="tile-radio sr-only" />
+                <div data-radio-target="cel_szkoda" role="button" tabindex="0" class="tile-label flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3.5 text-sm font-semibold text-slate-700 cursor-pointer hover:border-slate-300 transition select-none min-h-12">
+                  <span class="tile-indicator w-4 h-4 rounded-full border border-slate-300 bg-white flex items-center justify-center shrink-0"></span>
+                  <span>Szkoda komunikacyjna (OC / AC)</span>
+                </div>
+              </div>
+
+              <div>
+                <input type="radio" name="cel_wyceny" id="cel_rynkowa" value="Wartość rynkowa (zakup / sprzedaż)" class="tile-radio sr-only" />
+                <div data-radio-target="cel_rynkowa" role="button" tabindex="0" class="tile-label flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3.5 text-sm font-semibold text-slate-700 cursor-pointer hover:border-slate-300 transition select-none min-h-12">
+                  <span class="tile-indicator w-4 h-4 rounded-full border border-slate-300 bg-white flex items-center justify-center shrink-0"></span>
+                  <span>Wartość rynkowa (zakup / sprzedaż)</span>
+                </div>
+              </div>
+
+              <div>
+                <input type="radio" name="cel_wyceny" id="cel_leasing" value="Leasing / Księgowość / Urząd" class="tile-radio sr-only" />
+                <div data-radio-target="cel_leasing" role="button" tabindex="0" class="tile-label flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3.5 text-sm font-semibold text-slate-700 cursor-pointer hover:border-slate-300 transition select-none min-h-12">
+                  <span class="tile-indicator w-4 h-4 rounded-full border border-slate-300 bg-white flex items-center justify-center shrink-0"></span>
+                  <span>Leasing / Księgowość / Urząd</span>
+                </div>
+              </div>
+
+              <div class="sm:col-span-2">
+                <input type="radio" name="cel_wyceny" id="cel_inna" value="Inna opinia techniczna" class="tile-radio sr-only" />
+                <div data-radio-target="cel_inna" role="button" tabindex="0" class="tile-label flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3.5 text-sm font-semibold text-slate-700 cursor-pointer hover:border-slate-300 transition select-none min-h-12">
+                  <span class="tile-indicator w-4 h-4 rounded-full border border-slate-300 bg-white flex items-center justify-center shrink-0"></span>
+                  <span>Inna opinia techniczna</span>
+                </div>
+              </div>
+            </div>
+            <p class="field-error hidden text-xs text-red-600 mt-2 font-medium">Wybierz cel wyceny z powyższej listy.</p>
+
+            <div id="purposeHintBox" class="mt-4 rounded-xl border border-sky-200 bg-[#f0f9ff] p-3.5 text-xs sm:text-sm text-slate-700 flex items-start gap-2.5 transition-all">
+              <svg id="purposeHintIcon" class="w-5 h-5 text-[#0284c7] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <p id="purposeHintText" class="leading-relaxed">
+                Dołączenie zdjęć pojazdu oraz dokumentów przyspiesza weryfikację w systemach eksperckich (Eurotax / Info-Ekspert).
+              </p>
+            </div>
+          </section>
+
+          <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6">
+            <div class="flex items-center gap-3 mb-5 pb-3.5 border-b border-slate-100">
+              <span class="w-8 h-8 rounded-xl bg-[#0f172a] text-white font-bold text-sm flex items-center justify-center shrink-0">2</span>
+              <div>
+                <label for="forma_zdalna" class="block text-lg font-bold text-slate-900 leading-tight">Forma realizacji</label>
+                <p class="text-xs text-slate-500">Wybierz preferowany sposób przeprowadzenia wyceny</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="radiogroup" aria-label="Forma realizacji">
+              <div>
+                <input type="radio" name="forma_realizacji" id="forma_zdalna" value="Wycena zdalna (na podstawie zdjęć i dokumentów)" class="tile-radio sr-only" checked />
+                <div data-radio-target="forma_zdalna" role="button" tabindex="0" class="tile-label flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3.5 text-sm font-semibold text-slate-700 cursor-pointer hover:border-slate-300 transition select-none h-full min-h-12">
+                  <span class="tile-indicator w-4 h-4 rounded-full border border-slate-300 bg-white flex items-center justify-center shrink-0 mt-0.5"></span>
+                  <span>Wycena zdalna (na podstawie zdjęć i dokumentów)</span>
+                </div>
+              </div>
+
+              <div>
+                <input type="radio" name="forma_realizacji" id="forma_ogledziny" value="Oględziny pojazdu na miejscu" class="tile-radio sr-only" />
+                <div data-radio-target="forma_ogledziny" role="button" tabindex="0" class="tile-label flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3.5 text-sm font-semibold text-slate-700 cursor-pointer hover:border-slate-300 transition select-none h-full min-h-12">
+                  <span class="tile-indicator w-4 h-4 rounded-full border border-slate-300 bg-white flex items-center justify-center shrink-0 mt-0.5"></span>
+                  <span>Oględziny pojazdu na miejscu</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6">
+            <div class="flex items-center gap-3 mb-5 pb-3.5 border-b border-slate-100">
+              <span class="w-8 h-8 rounded-xl bg-[#0f172a] text-white font-bold text-sm flex items-center justify-center shrink-0">3</span>
+              <div>
+                <h2 class="text-lg font-bold text-slate-900 leading-tight">Dane pojazdu</h2>
+                <p class="text-xs text-slate-500">Parametry niezbędne do identyfikacji w katalogach eksperckich</p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <label for="marka_model" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                  Marka i model <span class="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="marka_model"
+                  name="marka_model"
+                  required
+                  maxlength="120"
+                  placeholder="np. Audi A4 B9 2.0 TDI"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20 transition"
+                />
+                <p class="field-error hidden text-xs text-red-600 mt-1 font-medium">Podaj markę i model pojazdu.</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="rok_produkcji" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Rok produkcji <span class="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="number"
+                    id="rok_produkcji"
+                    name="rok_produkcji"
+                    inputmode="numeric"
+                    min="1950"
+                    max="2027"
+                    required
+                    placeholder="np. 2019"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20 transition"
+                  />
+                  <p class="field-error hidden text-xs text-red-600 mt-1 font-medium">Podaj poprawny rok produkcji.</p>
+                </div>
+
+                <div>
+                  <label for="pojemnosc_moc" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Pojemność [cm³] i moc [KM]
+                  </label>
+                  <input
+                    type="text"
+                    id="pojemnosc_moc"
+                    name="pojemnosc_moc"
+                    maxlength="80"
+                    placeholder="np. 1968 cm³ / 150 KM"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20 transition"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="przebieg" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Przebieg [km]
+                  </label>
+                  <div class="relative">
+                    <input
+                      type="text"
+                      id="przebieg"
+                      name="przebieg"
+                      inputmode="numeric"
+                      maxlength="30"
+                      placeholder="np. 148 000"
+                      class="w-full rounded-xl border border-slate-300 bg-white pl-4 pr-12 py-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20 transition"
+                    />
+                    <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400 pointer-events-none">km</span>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="paliwo" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Rodzaj paliwa
+                  </label>
+                  <div class="relative">
+                    <select
+                      id="paliwo"
+                      name="paliwo"
+                      class="w-full appearance-none rounded-xl border border-slate-300 bg-white px-4 py-3 pr-10 text-base text-slate-900 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20 transition"
+                    >
+                      <option value="Diesel">Diesel</option>
+                      <option value="Benzyna">Benzyna</option>
+                      <option value="Benzyna + LPG">Benzyna + LPG</option>
+                      <option value="Hybryda">Hybryda</option>
+                      <option value="Elektryczny">Elektryczny</option>
+                    </select>
+                    <svg class="w-4 h-4 text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="skrzynia_biegow" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Skrzynia biegów
+                  </label>
+                  <div class="relative">
+                    <select
+                      id="skrzynia_biegow"
+                      name="skrzynia_biegow"
+                      class="w-full appearance-none rounded-xl border border-slate-300 bg-white px-4 py-3 pr-10 text-base text-slate-900 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20 transition"
+                    >
+                      <option value="Manualna">Manualna</option>
+                      <option value="Automatyczna">Automatyczna</option>
+                    </select>
+                    <svg class="w-4 h-4 text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="vin" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Numer VIN <span class="text-xs font-normal text-slate-400">(opcjonalnie)</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="vin"
+                    name="vin"
+                    maxlength="17"
+                    autocapitalize="characters"
+                    placeholder="17 znaków (np. WAUZZZ...)"
+                    class="w-full uppercase rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 placeholder:normal-case placeholder:text-slate-400 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20 transition font-mono"
+                  />
+                  <p class="text-[11px] text-slate-500 mt-1">
+                    Przyspiesza dokładną identyfikację wersji wyposażenia
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6">
+            <div class="flex items-center gap-3 mb-5 pb-3.5 border-b border-slate-100">
+              <span class="w-8 h-8 rounded-xl bg-[#0f172a] text-white font-bold text-sm flex items-center justify-center shrink-0">4</span>
+              <div>
+                <h2 class="text-lg font-bold text-slate-900 leading-tight">Stan pojazdu i opis</h2>
+                <p class="text-xs text-slate-500">Określ stan techniczny oraz opisz istotne elementy</p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <label for="stan_sprawny" class="block text-sm font-semibold text-slate-800 mb-2">Stan pojazdu</label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="radiogroup" aria-label="Stan pojazdu">
+                  <div>
+                    <input type="radio" name="stan_pojazdu" id="stan_sprawny" value="Sprawny / Bez uszkodzeń" class="tile-radio sr-only" checked />
+                    <div data-radio-target="stan_sprawny" role="button" tabindex="0" class="tile-label flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-3 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer hover:border-slate-300 transition select-none h-full min-h-12">
+                      <span class="tile-indicator w-4 h-4 rounded-full border border-slate-300 bg-white flex items-center justify-center shrink-0 mt-0.5"></span>
+                      <span>Sprawny / Bez uszkodzeń</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <input type="radio" name="stan_pojazdu" id="stan_uszkodzony" value="Uszkodzony / Powypadkowy" class="tile-radio sr-only" />
+                    <div data-radio-target="stan_uszkodzony" role="button" tabindex="0" class="tile-label flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-3 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer hover:border-slate-300 transition select-none h-full min-h-12">
+                      <span class="tile-indicator w-4 h-4 rounded-full border border-slate-300 bg-white flex items-center justify-center shrink-0 mt-0.5"></span>
+                      <span>Uszkodzony / Powypadkowy</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <input type="radio" name="stan_pojazdu" id="stan_mechaniczny" value="Uszkodzony mechanicznie / Niesprawny" class="tile-radio sr-only" />
+                    <div data-radio-target="stan_mechaniczny" role="button" tabindex="0" class="tile-label flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-3 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer hover:border-slate-300 transition select-none h-full min-h-12">
+                      <span class="tile-indicator w-4 h-4 rounded-full border border-slate-300 bg-white flex items-center justify-center shrink-0 mt-0.5"></span>
+                      <span>Uszkodzony mechanicznie / Niesprawny</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label for="opis" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                  Opis wyposażenia oraz ewentualnych uszkodzeń lub braków
+                </label>
+                <textarea
+                  id="opis"
+                  name="opis"
+                  rows="4"
+                  maxlength="4000"
+                  placeholder="Opisz zakres uszkodzeń (np. przód/bok, wystrzelone poduszki, czy auto odpala i jeździ), braki w wyposażeniu lub dodatkowe pakiety..."
+                  class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20 transition leading-relaxed"
+                ></textarea>
+              </div>
+            </div>
+          </section>
+
+          <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6">
+            <div class="flex items-center gap-3 mb-5 pb-3.5 border-b border-slate-100">
+              <span class="w-8 h-8 rounded-xl bg-[#0f172a] text-white font-bold text-sm flex items-center justify-center shrink-0">5</span>
+              <div>
+                <h2 class="text-lg font-bold text-slate-900 leading-tight">Zdjęcia i dokumenty</h2>
+                <p class="text-xs text-slate-500">Maksymalnie 8 plików (JPG, PNG, PDF). Zdjęcia z telefonu są zmniejszane przed wysyłką. Łącznie do 6 MB — tyle przyjmuje serwer.</p>
+              </div>
+            </div>
+
+            <div
+              id="dropZone"
+              class="border-2 border-dashed border-slate-300 hover:border-[#0284c7] bg-slate-50/70 hover:bg-[#f0f9ff]/60 rounded-2xl p-5 sm:p-6 text-center transition cursor-pointer"
+            >
+              <input
+                type="file"
+                id="filePickerInput"
+                multiple
+                accept="image/*,.pdf,application/pdf"
+                class="hidden"
+              />
+
+              <div class="w-12 h-12 rounded-2xl bg-sky-100 text-[#0284c7] flex items-center justify-center mx-auto mb-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+
+              <button
+                type="button"
+                id="selectFilesBtn"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#0284c7] hover:bg-[#0369a1] active:scale-[0.99] text-white font-semibold text-sm leading-snug px-5 py-3.5 rounded-xl shadow-sm transition cursor-pointer min-h-12"
+              >
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+                <span>Dodaj zdjęcia pojazdu, uszkodzeń lub dokumentów (JPG, PNG, PDF)</span>
+              </button>
+
+              <p class="text-xs text-slate-400 mt-2.5 hidden sm:block">
+                lub przeciągnij i upuść do 8 plików tutaj
+              </p>
+            </div>
+
+            <div id="compressingNotice" class="hidden mt-3 bg-sky-50 border border-sky-200 text-sky-900 rounded-xl p-3 text-xs flex items-center gap-2.5">
+              <svg class="animate-spin h-4 w-4 text-[#0284c7] shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+              <span>Optymalizowanie rozmiaru zdjęć do wysyłki...</span>
+            </div>
+
+            <div id="countWarning" class="hidden mt-3 bg-amber-50 border border-amber-300 text-amber-900 rounded-xl p-3 text-xs flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-[#d97706] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Dodano maksymalną liczbę <strong>8 załączników</strong> na jedno zgłoszenie. Pozostałe pliki pominięto.</span>
+            </div>
+
+            <div id="fileStats" class="hidden mt-4 flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs">
+              <div class="font-semibold text-slate-700">
+                Załączone pliki: <span id="fileCount" class="text-[#0284c7] font-bold">0 / 8</span>
+              </div>
+              <div class="font-medium text-slate-600">
+                Łączny rozmiar po kompresji: <span id="fileTotalSize" class="font-bold text-slate-800">0 MB</span> / 6 MB
+              </div>
+            </div>
+
+            <div id="sizeWarning" class="hidden mt-3 bg-amber-50 border border-amber-300 text-amber-900 rounded-xl p-3 text-xs flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-[#d97706] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+              <span>
+                <strong>Łączny rozmiar plików przekracza 6 MB.</strong> Usuń część załączników lub mniejszy plik PDF, aby formularz mógł zostać wysłany.
+              </span>
+            </div>
+
+            <div id="filePreviewGrid" class="hidden mt-4 grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+          </section>
+
+          <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6">
+            <div class="flex items-center gap-3 mb-5 pb-3.5 border-b border-slate-100">
+              <span class="w-8 h-8 rounded-xl bg-[#0f172a] text-white font-bold text-sm flex items-center justify-center shrink-0">6</span>
+              <div>
+                <h2 class="text-lg font-bold text-slate-900 leading-tight">Dane kontaktowe</h2>
+                <p class="text-xs text-slate-500">Informacje do kontaktu w sprawie wyceny i terminu</p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <label for="klient_nazwa" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                  Imię i nazwisko / Nazwa firmy <span class="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="klient_nazwa"
+                  name="klient_nazwa"
+                  required
+                  maxlength="160"
+                  autocomplete="name"
+                  placeholder="np. Jan Kowalski / Auto-Handel Kowalski"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20 transition"
+                />
+                <p class="field-error hidden text-xs text-red-600 mt-1 font-medium">Podaj imię i nazwisko lub nazwę firmy.</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="telefon" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Numer telefonu <span class="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="telefon"
+                    name="telefon"
+                    required
+                    maxlength="30"
+                    autocomplete="tel"
+                    inputmode="tel"
+                    placeholder="np. 500 600 700"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20 transition"
+                  />
+                  <p class="field-error hidden text-xs text-red-600 mt-1 font-medium">Podaj poprawny numer telefonu (min. 9 cyfr).</p>
+                </div>
+
+                <div>
+                  <label for="miejscowosc" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Miejscowość / Okolica
+                  </label>
+                  <input
+                    type="text"
+                    id="miejscowosc"
+                    name="miejscowosc"
+                    maxlength="120"
+                    autocomplete="address-level2"
+                    placeholder="np. Żary, Zielona Góra"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20 transition"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="email" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                  Adres e-mail <span class="text-xs font-normal text-slate-400">(opcjonalnie)</span>
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  maxlength="160"
+                  autocomplete="email"
+                  inputmode="email"
+                  placeholder="np. jan.kowalski@domena.pl"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20 transition"
+                />
+                <p class="field-error hidden text-xs text-red-600 mt-1 font-medium">Podaj poprawny adres e-mail albo zostaw pole puste.</p>
+              </div>
+
+              <div class="pt-2">
+                <label class="flex items-start gap-3 cursor-pointer select-none group">
+                  <input
+                    type="checkbox"
+                    id="zgoda_rodo"
+                    name="zgoda_rodo"
+                    value="Tak"
+                    required
+                    class="mt-1 h-5 w-5 rounded border-slate-300 text-[#0284c7] focus:ring-[#0284c7] cursor-pointer shrink-0"
+                  />
+                  <span class="text-xs sm:text-sm text-slate-600 leading-relaxed group-hover:text-slate-900">
+                    Wyrażam zgodę na kontakt telefoniczny lub mailowy w celu przedstawienia oferty i realizacji wyceny pojazdu. Administratorem danych jest Michał Krupka, Auto Expert Żary. <span class="text-red-500 font-bold">*</span>
+                  </span>
+                </label>
+                <p class="field-error hidden text-xs text-red-600 mt-1.5 ml-8 font-medium">Zaznacz zgodę na kontakt, aby wysłać zgłoszenie.</p>
+              </div>
+            </div>
+          </section>
+
+          <div class="pt-1">
+            <button
+              type="submit"
+              id="submitBtn"
+              class="w-full bg-[#0284c7] hover:bg-[#0369a1] active:scale-[0.99] text-white font-bold text-base sm:text-lg py-4 px-6 rounded-2xl shadow-lg shadow-sky-600/20 transition flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed min-h-14"
+            >
+              <span id="submitBtnText">Wyślij zgłoszenie do wyceny</span>
+              <svg id="submitSpinner" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+            </button>
+            <p class="text-center text-xs text-slate-500 mt-3 leading-relaxed">
+              Wstępna analiza zgłoszenia i przedstawienie kosztu sporządzenia wyceny są niezobowiązujące.
+              <a href="tel:+48603109657" class="block mt-2 text-sm font-semibold text-[#0369a1]">Wolisz od razu zadzwonić? 603 109 657</a>
+            </p>
+          </div>
+        </form>
+
+        <div id="thankYouScreen" class="hidden bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-10 text-center animate-fade-in">
+          <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-5">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">
+            Zgłoszenie zostało przyjęte
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base max-w-md mx-auto leading-relaxed mb-6">
+            Rzeczoznawca skontaktuje się z Tobą wkrótce w celu potwierdzenia zakresu i kosztu wyceny.
+          </p>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-left max-w-md mx-auto mb-6 text-xs sm:text-sm space-y-1.5">
+            <div class="font-bold text-slate-800 border-b border-slate-200 pb-1.5 mb-2">Podsumowanie zgłoszenia:</div>
+            <div class="flex justify-between gap-2"><span class="text-slate-500">Cel wyceny:</span> <span id="sumPurpose" class="font-semibold text-slate-900 text-right">—</span></div>
+            <div class="flex justify-between gap-2"><span class="text-slate-500">Forma realizacji:</span> <span id="sumMode" class="font-semibold text-slate-900 text-right">—</span></div>
+            <div class="flex justify-between gap-2"><span class="text-slate-500">Pojazd:</span> <span id="sumVehicle" class="font-semibold text-slate-900 text-right">—</span></div>
+            <div class="flex justify-between gap-2"><span class="text-slate-500">Stan pojazdu:</span> <span id="sumCondition" class="font-semibold text-slate-900 text-right">—</span></div>
+            <div class="flex justify-between gap-2"><span class="text-slate-500">Zgłaszający:</span> <span id="sumContact" class="font-semibold text-slate-900 text-right">—</span></div>
+            <div class="flex justify-between gap-2"><span class="text-slate-500">Załączniki:</span> <span id="sumFiles" class="font-semibold text-[#0284c7] text-right">0 szt.</span></div>
+          </div>
+
+          <div class="flex flex-col items-center gap-3">
+            <a
+              href="tel:+48603109657"
+              class="inline-flex items-center justify-center gap-2 bg-[#d97706] hover:bg-[#b45309] text-white font-bold text-sm sm:text-base px-6 py-3.5 rounded-xl min-h-12 w-full sm:w-auto"
+            >
+              Zadzwoń teraz · 603 109 657
+            </a>
+            <button
+              type="button"
+              id="resetFormBtn"
+              class="inline-flex items-center justify-center gap-2 bg-[#0f172a] hover:bg-slate-800 text-white font-semibold text-sm px-6 py-3 rounded-xl transition cursor-pointer min-h-12"
+            >
+              <span>Wyślij kolejne zgłoszenie</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <footer class="py-5 px-4 text-center text-xs text-slate-400 leading-relaxed">
+      Auto Expert Żary · Michał Krupka · rzeczoznawca samochodowy<br />
+      <a href="tel:+48603109657" class="text-slate-500 font-semibold">603 109 657</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('valuationForm');
+      const thankYouScreen = document.getElementById('thankYouScreen');
+      const progressBarWrapper = document.getElementById('progressBarWrapper');
+      const progressBarFill = document.getElementById('progressBarFill');
+      const progressPercentText = document.getElementById('progressPercentText');
+      const progressLabel = document.getElementById('progressLabel');
+      const validationBanner = document.getElementById('validationBanner');
+      const validationMessage = document.getElementById('validationMessage');
+      const formStartedAt = document.getElementById('formStartedAt');
+
+      const purposeHintBox = document.getElementById('purposeHintBox');
+      const purposeHintIcon = document.getElementById('purposeHintIcon');
+      const purposeHintText = document.getElementById('purposeHintText');
+
+      const dropZone = document.getElementById('dropZone');
+      const filePickerInput = document.getElementById('filePickerInput');
+      const selectFilesBtn = document.getElementById('selectFilesBtn');
+      const compressingNotice = document.getElementById('compressingNotice');
+      const countWarning = document.getElementById('countWarning');
+      const fileStats = document.getElementById('fileStats');
+      const fileCount = document.getElementById('fileCount');
+      const fileTotalSize = document.getElementById('fileTotalSize');
+      const sizeWarning = document.getElementById('sizeWarning');
+      const filePreviewGrid = document.getElementById('filePreviewGrid');
+
+      const submitBtn = document.getElementById('submitBtn');
+      const submitBtnText = document.getElementById('submitBtnText');
+      const submitSpinner = document.getElementById('submitSpinner');
+      const resetFormBtn = document.getElementById('resetFormBtn');
+
+      let storedFiles = [];
+      const MAX_FILES = 8;
+      const MAX_TOTAL_BYTES = 5.5 * 1024 * 1024;
+      const MAX_IMAGE_WIDTH = 1600;
+      const JPEG_QUALITY = 0.8;
+      const MIN_FILL_MS = 2500;
+
+      formStartedAt.value = String(Date.now());
+
+      function selectRadioById(radioId) {
+        const radio = document.getElementById(radioId);
+        if (!radio) return;
+        radio.checked = true;
+        radio.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+
+      document.querySelectorAll('[data-radio-target]').forEach((tile) => {
+        const targetId = tile.getAttribute('data-radio-target');
+        tile.addEventListener('click', () => selectRadioById(targetId));
+        tile.addEventListener('keydown', (e) => {
+          if (e.key === ' ' || e.key === 'Enter') {
+            e.preventDefault();
+            selectRadioById(targetId);
+          }
+        });
+      });
+
+      const hintTexts = {
+        akcyza: 'Wskazówka do akcyzy: dołącz zdjęcia ewentualnych uszkodzeń, wnętrza oraz zagranicznego dowodu rejestracyjnego — pozwala to rzetelnie udokumentować obniżenie wartości pojazdu.',
+        szkoda: 'Wskazówka do szkody: jeśli posiadasz kosztorys z towarzystwa ubezpieczeniowego, możesz dołączyć go poniżej jako plik PDF lub zdjęcia.',
+        default: 'Dołączenie zdjęć pojazdu oraz dokumentów przyspiesza weryfikację w systemach eksperckich (Eurotax / Info-Ekspert).'
+      };
+
+      function updatePurposeHint() {
+        const checked = document.querySelector('input[name="cel_wyceny"]:checked');
+        if (!checked) {
+          purposeHintText.textContent = hintTexts.default;
+          purposeHintBox.className = 'mt-4 rounded-xl border border-sky-200 bg-[#f0f9ff] p-3.5 text-xs sm:text-sm text-slate-700 flex items-start gap-2.5 transition-all';
+          purposeHintIcon.classList.remove('text-[#d97706]');
+          purposeHintIcon.classList.add('text-[#0284c7]');
+          return;
+        }
+
+        if (checked.id === 'cel_akcyza') {
+          purposeHintText.textContent = hintTexts.akcyza;
+          purposeHintBox.className = 'mt-4 rounded-xl border border-amber-300 bg-[#fffbeb] p-3.5 text-xs sm:text-sm text-amber-950 flex items-start gap-2.5 transition-all animate-fade-in';
+          purposeHintIcon.classList.remove('text-[#0284c7]');
+          purposeHintIcon.classList.add('text-[#d97706]');
+        } else if (checked.id === 'cel_szkoda') {
+          purposeHintText.textContent = hintTexts.szkoda;
+          purposeHintBox.className = 'mt-4 rounded-xl border border-amber-300 bg-[#fffbeb] p-3.5 text-xs sm:text-sm text-amber-950 flex items-start gap-2.5 transition-all animate-fade-in';
+          purposeHintIcon.classList.remove('text-[#0284c7]');
+          purposeHintIcon.classList.add('text-[#d97706]');
+        } else {
+          purposeHintText.textContent = hintTexts.default;
+          purposeHintBox.className = 'mt-4 rounded-xl border border-sky-200 bg-[#f0f9ff] p-3.5 text-xs sm:text-sm text-slate-700 flex items-start gap-2.5 transition-all animate-fade-in';
+          purposeHintIcon.classList.remove('text-[#d97706]');
+          purposeHintIcon.classList.add('text-[#0284c7]');
+        }
+      }
+
+      document.querySelectorAll('input[name="cel_wyceny"]').forEach((radio) => {
+        radio.addEventListener('change', updatePurposeHint);
+      });
+
+      selectFilesBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        filePickerInput.value = '';
+        filePickerInput.click();
+      });
+
+      dropZone.addEventListener('click', () => {
+        filePickerInput.value = '';
+        filePickerInput.click();
+      });
+
+      ['dragenter', 'dragover'].forEach((evt) => {
+        dropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropZone.classList.add('border-[#0284c7]', 'bg-[#f0f9ff]');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach((evt) => {
+        dropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropZone.classList.remove('border-[#0284c7]', 'bg-[#f0f9ff]');
+        });
+      });
+
+      dropZone.addEventListener('drop', (e) => {
+        const files = e.dataTransfer && e.dataTransfer.files ? Array.from(e.dataTransfer.files) : [];
+        if (files.length > 0) processIncomingFiles(files);
+      });
+
+      filePickerInput.addEventListener('change', (e) => {
+        const files = e.target.files ? Array.from(e.target.files) : [];
+        if (files.length > 0) processIncomingFiles(files);
+      });
+
+      function compressImageFile(file) {
+        return new Promise((resolve) => {
+          if (!file.type.startsWith('image/') || file.size < 350 * 1024) {
+            resolve(file);
+            return;
+          }
+
+          const img = new Image();
+          const objectUrl = URL.createObjectURL(file);
+
+          img.onload = () => {
+            URL.revokeObjectURL(objectUrl);
+
+            let targetWidth = img.width;
+            let targetHeight = img.height;
+
+            if (targetWidth > MAX_IMAGE_WIDTH) {
+              const ratio = MAX_IMAGE_WIDTH / targetWidth;
+              targetWidth = MAX_IMAGE_WIDTH;
+              targetHeight = Math.round(img.height * ratio);
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = targetWidth;
+            canvas.height = targetHeight;
+
+            const ctx = canvas.getContext('2d');
+            if (!ctx) {
+              resolve(file);
+              return;
+            }
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, targetWidth, targetHeight);
+            ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+
+            canvas.toBlob(
+              (blob) => {
+                if (!blob || blob.size >= file.size) {
+                  resolve(file);
+                  return;
+                }
+                const cleanBaseName = file.name.replace(/\.[^/.]+$/, '') || 'zdjecie';
+                const compressedFile = new File([blob], cleanBaseName + '.jpg', {
+                  type: 'image/jpeg',
+                  lastModified: Date.now()
+                });
+                resolve(compressedFile);
+              },
+              'image/jpeg',
+              JPEG_QUALITY
+            );
+          };
+
+          img.onerror = () => {
+            URL.revokeObjectURL(objectUrl);
+            resolve(file);
+          };
+
+          img.src = objectUrl;
+        });
+      }
+
+      async function processIncomingFiles(rawFiles) {
+        const allowedFiles = rawFiles.filter(
+          (f) => f.type.startsWith('image/') || f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')
+        );
+
+        if (allowedFiles.length === 0) return;
+
+        compressingNotice.classList.remove('hidden');
+        let hitLimit = false;
+
+        for (const rawFile of allowedFiles) {
+          if (storedFiles.length >= MAX_FILES) {
+            hitLimit = true;
+            break;
+          }
+
+          const isDuplicate = storedFiles.some(
+            (existing) => existing.origName === rawFile.name && existing.origSize === rawFile.size
+          );
+          if (isDuplicate) continue;
+
+          const optimizedFile = await compressImageFile(rawFile);
+          storedFiles.push({
+            file: optimizedFile,
+            origName: rawFile.name,
+            origSize: rawFile.size
+          });
+        }
+
+        compressingNotice.classList.add('hidden');
+        countWarning.classList.toggle('hidden', !hitLimit);
+        renderFilePreviews();
+      }
+
+      function removeFileAt(index) {
+        storedFiles.splice(index, 1);
+        countWarning.classList.add('hidden');
+        renderFilePreviews();
+      }
+
+      function formatFileSize(bytes) {
+        if (bytes < 1024 * 1024) {
+          return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+        }
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+      }
+
+      function renderFilePreviews() {
+        filePreviewGrid.innerHTML = '';
+
+        if (storedFiles.length === 0) {
+          fileStats.classList.add('hidden');
+          sizeWarning.classList.add('hidden');
+          filePreviewGrid.classList.add('hidden');
+          return;
+        }
+
+        fileStats.classList.remove('hidden');
+        filePreviewGrid.classList.remove('hidden');
+
+        let totalBytes = 0;
+
+        storedFiles.forEach((item, index) => {
+          const file = item.file;
+          totalBytes += file.size;
+
+          const card = document.createElement('div');
+          card.className = 'relative rounded-xl border border-slate-200 bg-slate-50 overflow-hidden flex flex-col';
+
+          const mediaBox = document.createElement('div');
+          mediaBox.className = 'h-28 w-full bg-slate-100 flex items-center justify-center overflow-hidden relative';
+
+          if (file.type.startsWith('image/')) {
+            const img = document.createElement('img');
+            img.alt = file.name;
+            img.className = 'w-full h-full object-cover';
+            const url = URL.createObjectURL(file);
+            img.src = url;
+            img.onload = () => URL.revokeObjectURL(url);
+            mediaBox.appendChild(img);
+          } else {
+            mediaBox.innerHTML = `
+              <div class="flex flex-col items-center justify-center text-red-600 p-2">
+                <svg class="w-9 h-9 mb-1" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider bg-red-100 text-red-700 px-2 py-0.5 rounded">Dokument PDF</span>
+              </div>
+            `;
+          }
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.setAttribute('aria-label', 'Usuń plik');
+          removeBtn.textContent = '✕';
+          removeBtn.className = 'absolute top-1.5 right-1.5 w-11 h-11 rounded-full bg-slate-900/80 hover:bg-red-600 text-white text-xs font-bold flex items-center justify-center shadow transition cursor-pointer';
+          removeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            removeFileAt(index);
+          });
+
+          const infoBox = document.createElement('div');
+          infoBox.className = 'p-2 bg-white border-t border-slate-100 text-left';
+
+          const nameEl = document.createElement('div');
+          nameEl.className = 'text-[11px] font-semibold text-slate-800 truncate';
+          nameEl.title = file.name;
+          nameEl.textContent = file.name;
+
+          const sizeEl = document.createElement('div');
+          sizeEl.className = 'text-[10px] text-slate-500 mt-0.5';
+          sizeEl.textContent = formatFileSize(file.size);
+
+          infoBox.appendChild(nameEl);
+          infoBox.appendChild(sizeEl);
+          card.appendChild(mediaBox);
+          card.appendChild(removeBtn);
+          card.appendChild(infoBox);
+          filePreviewGrid.appendChild(card);
+        });
+
+        fileCount.textContent = storedFiles.length + ' / ' + MAX_FILES;
+        fileTotalSize.textContent = (totalBytes / (1024 * 1024)).toFixed(2) + ' MB';
+
+        if (totalBytes > MAX_TOTAL_BYTES) {
+          sizeWarning.classList.remove('hidden');
+          fileTotalSize.classList.remove('text-slate-800');
+          fileTotalSize.classList.add('text-red-600');
+        } else {
+          sizeWarning.classList.add('hidden');
+          fileTotalSize.classList.remove('text-red-600');
+          fileTotalSize.classList.add('text-slate-800');
+        }
+      }
+
+      function updateProgress() {
+        const checks = [
+          !!document.querySelector('input[name="cel_wyceny"]:checked'),
+          document.getElementById('marka_model').value.trim().length >= 2,
+          document.getElementById('rok_produkcji').value.trim().length === 4,
+          document.getElementById('klient_nazwa').value.trim().length >= 2,
+          document.getElementById('telefon').value.replace(/\D/g, '').length >= 9,
+          document.getElementById('zgoda_rodo').checked
+        ];
+
+        const completed = checks.filter(Boolean).length;
+        const percent = Math.round((completed / checks.length) * 100);
+
+        progressPercentText.textContent = percent + '%';
+        progressBarFill.style.width = Math.max(5, percent) + '%';
+
+        if (percent === 100) {
+          progressLabel.textContent = 'Wszystkie wymagane pola uzupełnione';
+          progressBarFill.classList.remove('bg-[#0284c7]');
+          progressBarFill.classList.add('bg-emerald-600');
+        } else if (percent >= 50) {
+          progressLabel.textContent = 'Uzupełnij dane kontaktowe na dole';
+          progressBarFill.classList.add('bg-[#0284c7]');
+          progressBarFill.classList.remove('bg-emerald-600');
+        } else {
+          progressLabel.textContent = 'Wybierz cel wyceny i uzupełnij dane';
+          progressBarFill.classList.add('bg-[#0284c7]');
+          progressBarFill.classList.remove('bg-emerald-600');
+        }
+      }
+
+      form.addEventListener('input', updateProgress);
+      form.addEventListener('change', updateProgress);
+
+      function clearErrors() {
+        validationBanner.classList.add('hidden');
+        document.querySelectorAll('.field-error').forEach((el) => el.classList.add('hidden'));
+        document.querySelectorAll('.border-red-500').forEach((el) => {
+          el.classList.remove('border-red-500', 'ring-2', 'ring-red-500/20');
+          el.classList.add('border-slate-300');
+        });
+      }
+
+      function markError(inputEl, errorEl) {
+        if (inputEl) {
+          inputEl.classList.remove('border-slate-300');
+          inputEl.classList.add('border-red-500', 'ring-2', 'ring-red-500/20');
+        }
+        if (errorEl) errorEl.classList.remove('hidden');
+      }
+
+      function validateForm() {
+        clearErrors();
+        let firstInvalid = null;
+
+        const purposeGroup = document.getElementById('purposeGroup');
+        if (!document.querySelector('input[name="cel_wyceny"]:checked')) {
+          markError(null, purposeGroup.parentElement.querySelector('.field-error'));
+          firstInvalid = firstInvalid || purposeGroup;
+        }
+
+        const markaInput = document.getElementById('marka_model');
+        if (markaInput.value.trim().length < 2) {
+          markError(markaInput, markaInput.parentElement.querySelector('.field-error'));
+          firstInvalid = firstInvalid || markaInput;
+        }
+
+        const rokInput = document.getElementById('rok_produkcji');
+        const rokVal = parseInt(rokInput.value, 10);
+        if (!rokVal || rokVal < 1950 || rokVal > 2027) {
+          markError(rokInput, rokInput.parentElement.querySelector('.field-error'));
+          firstInvalid = firstInvalid || rokInput;
+        }
+
+        const klientInput = document.getElementById('klient_nazwa');
+        if (klientInput.value.trim().length < 2) {
+          markError(klientInput, klientInput.parentElement.querySelector('.field-error'));
+          firstInvalid = firstInvalid || klientInput;
+        }
+
+        const telInput = document.getElementById('telefon');
+        const digits = telInput.value.replace(/\D/g, '');
+        if (digits.length < 9) {
+          markError(telInput, telInput.parentElement.querySelector('.field-error'));
+          firstInvalid = firstInvalid || telInput;
+        }
+
+        const emailInput = document.getElementById('email');
+        const emailValue = emailInput.value.trim();
+        if (emailValue && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
+          markError(emailInput, emailInput.parentElement.querySelector('.field-error'));
+          firstInvalid = firstInvalid || emailInput;
+        }
+
+        const rodoInput = document.getElementById('zgoda_rodo');
+        if (!rodoInput.checked) {
+          markError(null, rodoInput.closest('div').querySelector('.field-error'));
+          firstInvalid = firstInvalid || rodoInput;
+        }
+
+        const totalBytes = storedFiles.reduce((sum, item) => sum + item.file.size, 0);
+        if (totalBytes > MAX_TOTAL_BYTES) {
+          validationMessage.textContent = 'Łączny rozmiar załączników przekracza 6 MB. Usuń jeden lub dwa pliki przed wysłaniem.';
+          validationBanner.classList.remove('hidden');
+          dropZone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return false;
+        }
+
+        const elapsed = Date.now() - Number(formStartedAt.value || 0);
+        if (elapsed < MIN_FILL_MS) {
+          validationMessage.textContent = 'Odczekaj chwilę i wyślij zgłoszenie ponownie.';
+          validationBanner.classList.remove('hidden');
+          return false;
+        }
+
+        if (firstInvalid) {
+          validationMessage.textContent = 'Uzupełnij wszystkie wymagane pola zaznaczone na czerwono.';
+          validationBanner.classList.remove('hidden');
+          firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return false;
+        }
+
+        return true;
+      }
+
+      function populateSummary() {
+        const cel = document.querySelector('input[name="cel_wyceny"]:checked')?.value || '—';
+        const forma = document.querySelector('input[name="forma_realizacji"]:checked')?.value || '—';
+        const marka = document.getElementById('marka_model').value.trim();
+        const rok = document.getElementById('rok_produkcji').value.trim();
+        const poj = document.getElementById('pojemnosc_moc').value.trim();
+        const stan = document.querySelector('input[name="stan_pojazdu"]:checked')?.value || '—';
+        const klient = document.getElementById('klient_nazwa').value.trim();
+        const tel = document.getElementById('telefon').value.trim();
+
+        document.getElementById('sumPurpose').textContent = cel;
+        document.getElementById('sumMode').textContent = forma;
+        document.getElementById('sumVehicle').textContent = marka + ' (' + rok + (poj ? ', ' + poj : '') + ')';
+        document.getElementById('sumCondition').textContent = stan;
+        document.getElementById('sumContact').textContent = klient + ' • ' + tel;
+        document.getElementById('sumFiles').textContent = storedFiles.length + ' szt.';
+      }
+
+      function showConfirmation() {
+        populateSummary();
+        form.classList.add('hidden');
+        progressBarWrapper.classList.add('hidden');
+        validationBanner.classList.add('hidden');
+        thankYouScreen.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const honeypot = form.querySelector('input[name="company_website"]');
+        if (honeypot && honeypot.value.trim() !== '') {
+          showConfirmation();
+          return;
+        }
+
+        if (!validateForm()) return;
+
+        submitBtn.disabled = true;
+        submitBtnText.textContent = 'Wysyłanie zgłoszenia...';
+        submitSpinner.classList.remove('hidden');
+
+        const formData = new FormData(form);
+        storedFiles.slice(0, MAX_FILES).forEach((item) => {
+          formData.append('attachments', item.file, item.file.name);
+        });
+
+        try {
+          const response = await fetch('/.netlify/functions/send-valuation', {
+            method: 'POST',
+            body: formData
+          });
+
+          let payload = {};
+          try {
+            payload = await response.json();
+          } catch (parseError) {
+            payload = {};
+          }
+
+          if (response.ok && payload.ok !== false) {
+            showConfirmation();
+          } else if (response.status === 413) {
+            throw new Error('Załączniki są za duże. Usuń jeden plik i spróbuj ponownie.');
+          } else {
+            throw new Error(payload.error || 'Błąd serwera');
+          }
+        } catch (err) {
+          const raw = err && err.message ? err.message : '';
+          const offline = !raw || raw === 'Failed to fetch' || raw === 'Load failed' || raw.indexOf('NetworkError') === 0;
+          validationMessage.textContent = offline
+            ? 'Wystąpił problem z wysyłką zgłoszenia. Sprawdź połączenie z internetem albo zadzwoń: 603 109 657.'
+            : raw;
+          validationBanner.classList.remove('hidden');
+          validationBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } finally {
+          submitBtn.disabled = false;
+          submitBtnText.textContent = 'Wyślij zgłoszenie do wyceny';
+          submitSpinner.classList.add('hidden');
+        }
+      });
+
+      resetFormBtn.addEventListener('click', () => {
+        form.reset();
+        formStartedAt.value = String(Date.now());
+        storedFiles = [];
+        countWarning.classList.add('hidden');
+        renderFilePreviews();
+        clearErrors();
+        updatePurposeHint();
+        updateProgress();
+        thankYouScreen.classList.add('hidden');
+        progressBarWrapper.classList.remove('hidden');
+        form.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      updatePurposeHint();
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
